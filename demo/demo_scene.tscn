@@ -1,0 +1,565 @@
+[gd_scene load_steps=53 format=3]
+
+[ext_resource type="Script" path="res://demo/demo_scene.gd" id="1_demo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.18, 0.42, 0.74, 1)
+sky_horizon_color = Color(0.86, 0.76, 0.65, 1)
+ground_bottom_color = Color(0.12, 0.19, 0.28, 1)
+ground_horizon_color = Color(0.58, 0.66, 0.74, 1)
+sun_angle_max = 22.0
+sun_curve = 0.14
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.66, 0.8, 1)
+ambient_light_energy = 0.25
+tonemap_mode = 3
+tonemap_exposure = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_SlateBase"]
+albedo_color = Color(0.24, 0.28, 0.34, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_Water"]
+albedo_color = Color(0.08, 0.45, 0.56, 1)
+metallic = 0.12
+roughness = 0.18
+
+[sub_resource type="StandardMaterial3D" id="Mat_Sandstone"]
+albedo_color = Color(0.64, 0.55, 0.41, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Grass"]
+albedo_color = Color(0.22, 0.47, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_WhitePlaster"]
+albedo_color = Color(0.86, 0.84, 0.79, 1)
+roughness = 0.76
+
+[sub_resource type="StandardMaterial3D" id="Mat_CoralRed"]
+albedo_color = Color(0.76, 0.2, 0.17, 1)
+roughness = 0.56
+
+[sub_resource type="StandardMaterial3D" id="Mat_DarkIron"]
+albedo_color = Color(0.14, 0.17, 0.22, 1)
+metallic = 0.55
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Mat_LanternGlow"]
+albedo_color = Color(1, 0.78, 0.34, 1)
+emission_enabled = true
+emission = Color(1, 0.68, 0.2, 1)
+emission_energy_multiplier = 1.05
+roughness = 0.24
+
+[sub_resource type="StandardMaterial3D" id="Mat_Gold"]
+albedo_color = Color(0.88, 0.68, 0.22, 1)
+metallic = 0.75
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_WarmCream"]
+albedo_color = Color(0.82, 0.75, 0.63, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Mat_Terracotta"]
+albedo_color = Color(0.66, 0.27, 0.18, 1)
+roughness = 0.76
+
+[sub_resource type="StandardMaterial3D" id="Mat_Timber"]
+albedo_color = Color(0.38, 0.24, 0.14, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_CrateWood"]
+albedo_color = Color(0.58, 0.39, 0.21, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_PineDark"]
+albedo_color = Color(0.12, 0.34, 0.18, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_PineMid"]
+albedo_color = Color(0.16, 0.43, 0.22, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_Rock"]
+albedo_color = Color(0.45, 0.44, 0.41, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="Mesh_BasePlinth"]
+top_radius = 6.2
+bottom_radius = 6.45
+height = 0.65
+radial_segments = 48
+
+[sub_resource type="CylinderMesh" id="Mesh_Water"]
+top_radius = 5.85
+bottom_radius = 5.85
+height = 0.16
+radial_segments = 48
+
+[sub_resource type="CylinderMesh" id="Mesh_IslandRock"]
+top_radius = 4.05
+bottom_radius = 4.65
+height = 0.66
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_GrassPad"]
+top_radius = 3.68
+bottom_radius = 3.92
+height = 0.18
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_LHPlinth"]
+top_radius = 1.22
+bottom_radius = 1.35
+height = 0.45
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_LHBand1"]
+top_radius = 1.0
+bottom_radius = 1.12
+height = 1.05
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_LHBand2"]
+top_radius = 0.88
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_LHBand3"]
+top_radius = 0.77
+bottom_radius = 0.88
+height = 0.95
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_LHBand4"]
+top_radius = 0.68
+bottom_radius = 0.77
+height = 0.85
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_LHGallery"]
+top_radius = 1.02
+bottom_radius = 0.92
+height = 0.18
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="Mesh_LHRail"]
+inner_radius = 0.86
+outer_radius = 0.96
+rings = 24
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_LHLantern"]
+top_radius = 0.52
+bottom_radius = 0.52
+height = 0.85
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Mesh_LHRoof"]
+top_radius = 0.04
+bottom_radius = 0.78
+height = 0.8
+radial_segments = 24
+
+[sub_resource type="SphereMesh" id="Mesh_Finial"]
+radius = 0.14
+height = 0.28
+
+[sub_resource type="BoxMesh" id="Mesh_Door"]
+size = Vector3(0.46, 0.84, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_CottageBase"]
+size = Vector3(2.2, 0.22, 1.8)
+
+[sub_resource type="BoxMesh" id="Mesh_CottageBody"]
+size = Vector3(2.0, 1.25, 1.6)
+
+[sub_resource type="PrismMesh" id="Mesh_CottageRoof"]
+size = Vector3(2.36, 0.96, 1.88)
+
+[sub_resource type="BoxMesh" id="Mesh_Chimney"]
+size = Vector3(0.34, 0.95, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_Window"]
+size = Vector3(0.42, 0.38, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_WindowFrame"]
+size = Vector3(0.54, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_PierDeck"]
+size = Vector3(1.35, 0.14, 2.75)
+
+[sub_resource type="CylinderMesh" id="Mesh_PierPost"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.88
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="Mesh_Crate"]
+size = Vector3(0.46, 0.46, 0.46)
+
+[sub_resource type="CylinderMesh" id="Mesh_Trunk"]
+top_radius = 0.13
+bottom_radius = 0.18
+height = 0.75
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_PineTier1"]
+top_radius = 0.05
+bottom_radius = 0.86
+height = 1.25
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_PineTier2"]
+top_radius = 0.04
+bottom_radius = 0.68
+height = 1.05
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_PineTier3"]
+top_radius = 0.02
+bottom_radius = 0.46
+height = 0.85
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_SteppingStone"]
+top_radius = 0.28
+bottom_radius = 0.32
+height = 0.08
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="Mesh_Boulder"]
+radius = 0.45
+height = 0.65
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="Mesh_BoatHull"]
+size = Vector3(0.65, 0.24, 1.45)
+
+[node name="DemoScene" type="Node3D"]
+script = ExtResource("1_demo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, -0.354558, 0.393798, 0, 0.743145, 0.669131, -0.529919, -0.567455, 0.630222, 0, 10, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.95
+shadow_enabled = true
+shadow_bias = 0.04
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, 0.242404, -0.519837, 0, 0.906308, 0.422618, 0.573576, 0.346189, -0.742404, 0, 8, 0)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.22
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="CameraHero" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.7388, -0.2002, 0.6435, 0, 0.9549, 0.297, -0.674, -0.2194, 0.7054, 10.4, 7.2, 11.4)
+current = true
+fov = 42.0
+
+[node name="CameraFront" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.9923, 0.124, 0, -0.124, 0.9923, 0, 4.5, 15.2)
+fov = 40.0
+
+[node name="CameraTopDown" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.0351, 0.9994, 0, -0.9994, 0.0351, 0, 17.5, 0.6)
+fov = 45.0
+
+[node name="CameraCloseUp" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.7634, -0.1048, 0.6374, 0, 0.9868, 0.1622, -0.6459, -0.1239, 0.7533, 5.4, 4.1, 6.4)
+fov = 38.0
+
+[node name="DioramaBase" type="Node3D" parent="."]
+
+[node name="StonePlinth" type="MeshInstance3D" parent="DioramaBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.325, 0)
+mesh = SubResource("Mesh_BasePlinth")
+surface_material_override/0 = SubResource("Mat_SlateBase")
+
+[node name="CoastalWater" type="MeshInstance3D" parent="DioramaBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mesh_Water")
+surface_material_override/0 = SubResource("Mat_Water")
+
+[node name="IslandRock" type="MeshInstance3D" parent="DioramaBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("Mesh_IslandRock")
+surface_material_override/0 = SubResource("Mat_Sandstone")
+
+[node name="GrassHilltop" type="MeshInstance3D" parent="DioramaBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("Mesh_GrassPad")
+surface_material_override/0 = SubResource("Mat_Grass")
+
+[node name="Lighthouse" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.84, -0.55)
+
+[node name="Plinth" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("Mesh_LHPlinth")
+surface_material_override/0 = SubResource("Mat_SlateBase")
+
+[node name="Band1White" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+mesh = SubResource("Mesh_LHBand1")
+surface_material_override/0 = SubResource("Mat_WhitePlaster")
+
+[node name="Band2Red" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("Mesh_LHBand2")
+surface_material_override/0 = SubResource("Mat_CoralRed")
+
+[node name="Band3White" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.975, 0)
+mesh = SubResource("Mesh_LHBand3")
+surface_material_override/0 = SubResource("Mat_WhitePlaster")
+
+[node name="Band4Red" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.875, 0)
+mesh = SubResource("Mesh_LHBand4")
+surface_material_override/0 = SubResource("Mat_CoralRed")
+
+[node name="GalleryDeck" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.39, 0)
+mesh = SubResource("Mesh_LHGallery")
+surface_material_override/0 = SubResource("Mat_DarkIron")
+
+[node name="GalleryRailing" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.66, 0)
+mesh = SubResource("Mesh_LHRail")
+surface_material_override/0 = SubResource("Mat_DarkIron")
+
+[node name="LanternRoom" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9, 0)
+mesh = SubResource("Mesh_LHLantern")
+surface_material_override/0 = SubResource("Mat_LanternGlow")
+
+[node name="RoofCap" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.72, 0)
+mesh = SubResource("Mesh_LHRoof")
+surface_material_override/0 = SubResource("Mat_CoralRed")
+
+[node name="Finial" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.18, 0)
+mesh = SubResource("Mesh_Finial")
+surface_material_override/0 = SubResource("Mat_Gold")
+
+[node name="EntryDoor" type="MeshInstance3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 1.06)
+mesh = SubResource("Mesh_Door")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="BeaconLight" type="OmniLight3D" parent="Lighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, 0)
+light_color = Color(1, 0.78, 0.35, 1)
+light_energy = 1.4
+omni_range = 6.5
+
+[node name="KeepersCottage" type="Node3D" parent="."]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 1.48, 0.84, 0.45)
+
+[node name="Foundation" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("Mesh_CottageBase")
+surface_material_override/0 = SubResource("Mat_SlateBase")
+
+[node name="Walls" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.845, 0)
+mesh = SubResource("Mesh_CottageBody")
+surface_material_override/0 = SubResource("Mat_WarmCream")
+
+[node name="Roof" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+mesh = SubResource("Mesh_CottageRoof")
+surface_material_override/0 = SubResource("Mat_Terracotta")
+
+[node name="Chimney" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 2.15, -0.36)
+mesh = SubResource("Mesh_Chimney")
+surface_material_override/0 = SubResource("Mat_Terracotta")
+
+[node name="FrontDoor" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.64, 0.78)
+mesh = SubResource("Mesh_Door")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="FrontWindowFrame" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.86, 0.8)
+mesh = SubResource("Mesh_WindowFrame")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="FrontWindow" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.86, 0.81)
+mesh = SubResource("Mesh_Window")
+surface_material_override/0 = SubResource("Mat_LanternGlow")
+
+[node name="SideWindowFrame" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 0.86, 0)
+mesh = SubResource("Mesh_WindowFrame")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="SideWindow" type="MeshInstance3D" parent="KeepersCottage"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.01, 0.86, 0)
+mesh = SubResource("Mesh_Window")
+surface_material_override/0 = SubResource("Mat_LanternGlow")
+
+[node name="WoodenPier" type="Node3D" parent="."]
+transform = Transform3D(0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, 0.848048, 2.1, 0.46, 3.15)
+
+[node name="Deck" type="MeshInstance3D" parent="WoodenPier"]
+mesh = SubResource("Mesh_PierDeck")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="PostFL" type="MeshInstance3D" parent="WoodenPier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, -0.24, 1.15)
+mesh = SubResource("Mesh_PierPost")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="PostFR" type="MeshInstance3D" parent="WoodenPier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, -0.24, 1.15)
+mesh = SubResource("Mesh_PierPost")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="PostBL" type="MeshInstance3D" parent="WoodenPier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, -0.24, -0.25)
+mesh = SubResource("Mesh_PierPost")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="PostBR" type="MeshInstance3D" parent="WoodenPier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, -0.24, -0.25)
+mesh = SubResource("Mesh_PierPost")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="CrateA" type="MeshInstance3D" parent="WoodenPier"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -0.25, 0.3, 0.55)
+mesh = SubResource("Mesh_Crate")
+surface_material_override/0 = SubResource("Mat_CrateWood")
+
+[node name="CrateB" type="MeshInstance3D" parent="WoodenPier"]
+transform = Transform3D(0.68, 0, -0.22, 0, 0.72, 0, 0.22, 0, 0.68, 0.26, 0.24, 0.85)
+mesh = SubResource("Mesh_Crate")
+surface_material_override/0 = SubResource("Mat_CrateWood")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="PineTree1" type="Node3D" parent="Trees"]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -2.55, 0.84, 0.95)
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/PineTree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+mesh = SubResource("Mesh_Trunk")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="Tier1" type="MeshInstance3D" parent="Trees/PineTree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("Mesh_PineTier1")
+surface_material_override/0 = SubResource("Mat_PineDark")
+
+[node name="Tier2" type="MeshInstance3D" parent="Trees/PineTree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+mesh = SubResource("Mesh_PineTier2")
+surface_material_override/0 = SubResource("Mat_PineMid")
+
+[node name="Tier3" type="MeshInstance3D" parent="Trees/PineTree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+mesh = SubResource("Mesh_PineTier3")
+surface_material_override/0 = SubResource("Mat_PineDark")
+
+[node name="PineTree2" type="Node3D" parent="Trees"]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -2.1, 0.84, -2.0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/PineTree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+mesh = SubResource("Mesh_Trunk")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="Tier1" type="MeshInstance3D" parent="Trees/PineTree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("Mesh_PineTier1")
+surface_material_override/0 = SubResource("Mat_PineMid")
+
+[node name="Tier2" type="MeshInstance3D" parent="Trees/PineTree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+mesh = SubResource("Mesh_PineTier2")
+surface_material_override/0 = SubResource("Mat_PineDark")
+
+[node name="Tier3" type="MeshInstance3D" parent="Trees/PineTree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+mesh = SubResource("Mesh_PineTier3")
+surface_material_override/0 = SubResource("Mat_PineMid")
+
+[node name="PineTree3" type="Node3D" parent="Trees"]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, 1.05, 0.84, -2.25)
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/PineTree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+mesh = SubResource("Mesh_Trunk")
+surface_material_override/0 = SubResource("Mat_Timber")
+
+[node name="Tier1" type="MeshInstance3D" parent="Trees/PineTree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("Mesh_PineTier1")
+surface_material_override/0 = SubResource("Mat_PineDark")
+
+[node name="Tier2" type="MeshInstance3D" parent="Trees/PineTree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+mesh = SubResource("Mesh_PineTier2")
+surface_material_override/0 = SubResource("Mat_PineMid")
+
+[node name="Tier3" type="MeshInstance3D" parent="Trees/PineTree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+mesh = SubResource("Mesh_PineTier3")
+surface_material_override/0 = SubResource("Mat_PineDark")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="StepStone1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.86, 1.05)
+mesh = SubResource("Mesh_SteppingStone")
+surface_material_override/0 = SubResource("Mat_Rock")
+
+[node name="StepStone2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.9, 0.12, 0.86, 1.52)
+mesh = SubResource("Mesh_SteppingStone")
+surface_material_override/0 = SubResource("Mat_Rock")
+
+[node name="StepStone3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 1.1, 0.72, 0.86, 1.98)
+mesh = SubResource("Mesh_SteppingStone")
+surface_material_override/0 = SubResource("Mat_Rock")
+
+[node name="Boulder1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1.2, 0, 0, 0, 0.85, 0, 0, 0, 1.05, -2.75, 0.72, 2.65)
+mesh = SubResource("Mesh_Boulder")
+surface_material_override/0 = SubResource("Mat_Rock")
+
+[node name="Boulder2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(0.95, 0, 0, 0, 0.7, 0, 0, 0, 1.15, 3.15, 0.65, -1.65)
+mesh = SubResource("Mesh_Boulder")
+surface_material_override/0 = SubResource("Mat_Rock")
+
+[node name="Rowboat" type="Node3D" parent="Props"]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, -2.15, 0.24, 4.15)
+
+[node name="Hull" type="MeshInstance3D" parent="Props/Rowboat"]
+mesh = SubResource("Mesh_BoatHull")
+surface_material_override/0 = SubResource("Mat_CrateWood")
+
+[node name="Trim" type="MeshInstance3D" parent="Props/Rowboat"]
+transform = Transform3D(1.06, 0, 0, 0, 0.35, 0, 0, 0, 1.04, 0, 0.11, 0)
+mesh = SubResource("Mesh_BoatHull")
+surface_material_override/0 = SubResource("Mat_CoralRed")

@@ -1,0 +1,16 @@
+# Godot 4+ auto-generated files
+.godot/
+
+# Local screenshot output folder (keep docs/ tracked)
+reports/
+
+# Temporary test outputs
+.test_output/
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.swp
+*~
